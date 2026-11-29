@@ -376,6 +376,12 @@ h1 {
   color: var(--text);
 }
 
+.paper-venue {
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
 .paper-fig {
   margin: 18px 0 0;
 }

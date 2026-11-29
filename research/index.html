@@ -76,6 +76,72 @@
         panels new ids. Update the count in the label above. See the README for details.
       -->
 
+      <article class="paper" id="walkback">
+        <p class="paper-meta">
+          <span class="badge badge--public">Humanoids 2026 workshop</span>
+          <span>2026</span>
+        </p>
+        <h2 class="paper-title">Will It Walk Back? Walkback-Aware Mission Supervision for a Learned Humanoid Walking Policy</h2>
+        <p class="paper-authors"><span class="me">James Burrell</span>, Vinayak Sharma, Nikillan Rajesh, Alistair Ateshian</p>
+        <p class="paper-venue">Humanoids at the Edge Workshop, IEEE-RAS Humanoids 2026, Santa Clara</p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-frame">
+            <a href="figures/walkback-sweep.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/walkback-sweep.png" width="1432" height="530" loading="lazy"
+                 alt="Charts of samples returned and robots stranded against usable energy, for hidden extra loads of 0 to 60 watts. Walking at full speed and a fixed-margin walkback rule strand many robots under larger loads; the supervisor strands none."></a>
+          </div>
+          <figcaption>Samples returned (top) and robots stranded (bottom) as usable energy and the hidden extra load vary. The supervisor (blue) never strands a robot.</figcaption>
+        </figure>
+
+        <p class="paper-summary">
+          A humanoid working far from its charger, at a lunar outpost or a disaster site, has to finish its task and still
+          make it home, the way Apollo crews planned every moonwalk around how far they could walk back. A learned walking
+          policy only follows velocity commands, so we wrap an unmodified Unitree G1 policy in a supervisor that predicts
+          the rest of an out-and-back sample-return trip from the policy's measured speed and power, corrects that
+          prediction from what it sees on the way out, and turns back while the return still fits. Walking flat out
+          stranded 426 of 1,200 robots and an Apollo-style rule stranded 73. The supervisor stranded none and brought home
+          28% more samples than a fixed safety margin tuned in hindsight. On the Moon, where walking costs half the
+          energy, a 20 W surprise stranded 39 of 120 robots without correction and none with it.
+        </p>
+
+        <ul class="paper-stats">
+          <li><b>1,200</b> paired traverses</li>
+          <li><b>0</b> robots stranded</li>
+          <li><b>+28%</b> samples vs. a tuned margin</li>
+        </ul>
+
+        <div class="paper-links">
+          <a href="papers/burrell-sharma-rajesh-ateshian-2026-will-it-walk-back-poster.pdf" target="_blank" rel="noopener">poster</a>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="walkback-abstract">abstract</button>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="walkback-cite">cite</button>
+        </div>
+        <div class="paper-panel" id="walkback-abstract" hidden>
+          <p>
+            A humanoid working far from its charger, at a lunar outpost or a disaster site, must finish its task and still
+            walk back, as Apollo crews planned around their walkback constraint. A learned walking policy, however, only
+            tracks velocity commands. We wrap an unmodified learned Unitree G1 policy in a supervisor that predicts the rest
+            of an out-and-back sample-return traverse from the policy's measured envelope, corrects the prediction online,
+            and turns back while the return still fits. In 1,200 paired MuJoCo traverses with hidden extra loads,
+            maximum-speed walking returned 750 samples and stranded 426 robots. An Apollo-style walkback rule with its
+            calibrated 6% margin returned 669 and stranded 73, and a 19% margin tuned in hindsight stranded none but
+            returned only 391. Online correction alone returned 669 with 2 strandings. With calibrated margins the
+            supervisor stranded none and returned 499, 28% more than the tuned rule. At lunar gravity walking costs half
+            the energy, so a 20 W surprise stranded 39 of 120 robots without correction and none with it. Results are
+            simulated, with a physics-based battery proxy.
+          </p>
+        </div>
+        <div class="paper-panel" id="walkback-cite" hidden>
+          <pre class="bibtex" id="walkback-bib">@inproceedings{burrell2026walkback,
+  title     = {Will It Walk Back? Walkback-Aware Mission Supervision for a Learned Humanoid Walking Policy},
+  author    = {Burrell, James and Sharma, Vinayak and Rajesh, Nikillan and Ateshian, Alistair},
+  booktitle = {Humanoids at the Edge Workshop, IEEE-RAS International Conference on Humanoid Robots (Humanoids)},
+  address   = {Santa Clara},
+  year      = {2026}
+}</pre>
+          <button type="button" class="copy" data-copy="walkback-bib">copy</button>
+        </div>
+      </article>
+
       <article class="paper" id="tocil">
         <p class="paper-meta">
           <span class="badge">ICML 2027 submission</span>
@@ -129,60 +195,6 @@
             predicts; on a quadrotor, task-optimal design beats uncertainty gating by 2.0&times; exactly where &micro; &gt; 1.
             Where queries must be local, on an arm, Meta-World and locomotion, it ties budget-matched adaptations of four
             published uncertainty gates, while plain DAgger, DART and extra demonstrations are reliably worse.
-          </p>
-        </div>
-      </article>
-
-      <article class="paper" id="walkback">
-        <p class="paper-meta">
-          <span class="badge">Under review</span>
-          <span>2026</span>
-        </p>
-        <h2 class="paper-title">Will It Walk Back? Walkback-Aware Mission Supervision for a Learned Humanoid Walking Policy</h2>
-        <p class="paper-authors"><span class="me">James Burrell</span>, Vinayak, Nikillan, Alistair</p>
-
-        <figure class="paper-fig">
-          <div class="paper-fig-frame">
-            <a href="figures/walkback-sweep.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/walkback-sweep.png" width="1432" height="530" loading="lazy"
-                 alt="Charts of samples returned and robots stranded against usable energy, for hidden extra loads of 0 to 60 watts. Walking at full speed and a fixed-margin walkback rule strand many robots under larger loads; the supervisor strands none."></a>
-          </div>
-          <figcaption>Samples returned (top) and robots stranded (bottom) as usable energy and the hidden extra load vary. The supervisor (blue) never strands a robot.</figcaption>
-        </figure>
-
-        <p class="paper-summary">
-          A humanoid working far from its charger, at a lunar outpost or a disaster site, has to finish its task and still
-          make it home, the way Apollo crews planned every moonwalk around how far they could walk back. A learned walking
-          policy only follows velocity commands, so we wrap an unmodified Unitree G1 policy in a supervisor that predicts
-          the rest of an out-and-back sample-return trip from the policy's measured speed and power, corrects that
-          prediction from what it sees on the way out, and turns back while the return still fits. Walking flat out
-          stranded 426 of 1,200 robots and an Apollo-style rule stranded 73. The supervisor stranded none and brought home
-          28% more samples than a fixed safety margin tuned in hindsight. On the Moon, where walking costs half the
-          energy, a 20 W surprise stranded 39 of 120 robots without correction and none with it.
-        </p>
-
-        <ul class="paper-stats">
-          <li><b>1,200</b> paired traverses</li>
-          <li><b>0</b> robots stranded</li>
-          <li><b>+28%</b> samples vs. a tuned margin</li>
-        </ul>
-
-        <div class="paper-links">
-          <span class="paper-pending">PDF after review</span>
-          <button type="button" class="toggle" aria-expanded="false" aria-controls="walkback-abstract">abstract</button>
-        </div>
-        <div class="paper-panel" id="walkback-abstract" hidden>
-          <p>
-            A humanoid working far from its charger, at a lunar outpost or a disaster site, must finish its task and still
-            walk back, as Apollo crews planned around their walkback constraint. A learned walking policy, however, only
-            tracks velocity commands. We wrap an unmodified learned Unitree G1 policy in a supervisor that predicts the rest
-            of an out-and-back sample-return traverse from the policy's measured envelope, corrects the prediction online,
-            and turns back while the return still fits. In 1,200 paired MuJoCo traverses with hidden extra loads,
-            maximum-speed walking returned 750 samples and stranded 426 robots. An Apollo-style walkback rule with its
-            calibrated 6% margin returned 669 and stranded 73, and a 19% margin tuned in hindsight stranded none but
-            returned only 391. Online correction alone returned 669 with 2 strandings. With calibrated margins the
-            supervisor stranded none and returned 499, 28% more than the tuned rule. At lunar gravity walking costs half
-            the energy, so a 20 W surprise stranded 39 of 120 robots without correction and none with it. Results are
-            simulated, with a physics-based battery proxy.
           </p>
         </div>
       </article>
