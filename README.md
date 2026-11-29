@@ -6,12 +6,16 @@ Personal site for James Burrell. It's plain HTML, CSS and JavaScript with no bui
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The page: bio, social links, contributions, projects |
+| `index.html` | The about page: bio, social links, contributions, projects |
+| `research/index.html` | The research page: one `<article class="paper">` per paper |
+| `research/papers/` | Paper PDFs |
+| `research/figures/` | One figure per paper |
 | `assets/style.css` | All styles (Quicksand, dark, single accent per city) |
 | `assets/skylines.js` | ASCII skyline renderer and the three city scenes |
 | `assets/main.js` | Contributions grid, city switching, local time per city |
 | `assets/contributions.js` | Snapshot of the GitHub contributions calendar (generated) |
 | `scripts/fetch_contributions.py` | Regenerates the snapshot from the GitHub profile's contributions calendar |
+| `scripts/stamp_assets.py` | Adds a content hash to asset links at deploy time, so updates show on a normal refresh |
 | `.github/workflows/deploy.yml` | Deploys to GitHub Pages on push, and every 6 hours to refresh contributions |
 | `404.html` | Not-found page |
 
@@ -39,6 +43,25 @@ python3 -m http.server 8000
 
 - **Bio, links, projects:** edit `index.html` directly. Each project is one `<li>` in `.project-list`.
 - **Contributions:** `python3 scripts/fetch_contributions.py` (no token needed)
+
+## Add a paper
+
+1. **Files.** Put the PDF in `research/papers/`, named like `lastname-year-short-title.pdf`. Put one figure in
+   `research/figures/` as a PNG about 1000 to 1500 px wide (a white background is fine; it sits on a light card).
+2. **Entry.** In `research/index.html`, copy an existing `<article class="paper">` block and edit:
+   - the `id` on the article, and each `aria-controls` / panel `id` pair (abstract, cite) so they stay unique
+   - the badge (status, e.g. `Preprint`, `Under review`, `CoRL 2027`) and the year
+   - the title, and the authors, with your own name wrapped in `<span class="me">`
+   - the figure path, its `alt` text and caption
+   - the plain-language summary and the three key numbers
+   - the links: `<a href="papers/your-file.pdf" target="_blank" rel="noopener">PDF</a>`, or
+     `<span class="paper-pending">PDF after review</span>` for a paper under double-blind review
+   - the BibTeX in the cite panel, if the paper is public
+3. **Count.** Update the number in the `papers` label above the list.
+4. **Check and ship.** Run the site locally (above), then commit and push to deploy.
+
+Papers under double-blind review are listed without their PDFs. When a decision comes out, add the PDF and swap the
+`PDF after review` line for a link.
 
 ## Deploy
 

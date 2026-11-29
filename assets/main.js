@@ -120,6 +120,39 @@
     });
   }
 
+  /* ───────────────────────── research page ───────────────────────── */
+
+  function wirePapers() {
+    document.querySelectorAll('.toggle[aria-controls]').forEach((btn) => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!panel) return;
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        panel.hidden = open;
+      });
+    });
+
+    document.querySelectorAll('.copy[data-copy]').forEach((btn) => {
+      const source = document.getElementById(btn.dataset.copy);
+      if (!source) return;
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(source.textContent);
+          btn.textContent = 'copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          getSelection().removeAllRanges();
+          getSelection().addRange(range);
+          btn.textContent = 'selected, press ⌘C';
+        }
+        setTimeout(() => (btn.textContent = 'copy'), 1800);
+      });
+    });
+  }
+
   renderContributions();
   mountSkyline();
+  wirePapers();
 })();

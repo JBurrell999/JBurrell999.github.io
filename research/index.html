@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Research · James Burrell</title>
+  <meta name="description" content="Research by James Burrell: minimax-optimal expert queries for imitation learning, walkback-aware mission supervision for humanoids, and when a humanoid should ask a human for help.">
+  <meta name="author" content="James Burrell">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research · James Burrell">
+  <meta property="og:description" content="Imitation learning theory, humanoid mission supervision, and when robots should ask for help.">
+  <meta property="og:image" content="https://jburrell999.github.io/assets/og.png">
+  <meta property="og:url" content="https://jburrell999.github.io/research/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@JamesBurre50244">
+
+  <link rel="canonical" href="https://jburrell999.github.io/research/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preload" href="../assets/fonts/quicksand-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="intro">
+      <nav class="tabs" aria-label="Site">
+        <a href="../">about</a>
+        <a href="./" aria-current="page">research</a>
+      </nav>
+
+      <h1>Research</h1>
+
+      <p>
+        I study how robots should handle their own limits: which questions a robot learning from an expert should ask,
+        when a humanoid should turn back before its battery runs out, and when it should call a person for help. Most of
+        this work runs in simulation with <a href="https://mujoco.org/" target="_blank" rel="noopener noreferrer">MuJoCo</a>
+        and Unitree's <a href="https://www.unitree.com/g1" target="_blank" rel="noopener noreferrer">G1 humanoid</a>,
+        and where I can, I pre-register experiments: hypotheses, thresholds and seeds are committed before anything runs.
+      </p>
+
+      <p>
+        Papers under double-blind review are listed without PDFs until their reviews are complete. If you'd like a copy,
+        <a href="mailto:jjb2271@columbia.edu">email me</a>.
+      </p>
+    </header>
+
+    <aside class="skyline" aria-label="City skylines">
+      <div class="art" role="img" aria-label="ASCII skyline">
+        <pre aria-hidden="true"></pre>
+      </div>
+      <div class="art-nav">
+        <button type="button" class="step" data-step="-1" aria-label="Previous city">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <p class="caption">
+          <span class="city-name" aria-live="polite">San Francisco, CA</span>
+          <small><span class="city-vantage">from the Marin Headlands</span> · <time class="city-time"></time></small>
+        </p>
+        <button type="button" class="step" data-step="1" aria-label="Next city">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <section class="papers" aria-labelledby="papers-label">
+      <p class="label" id="papers-label">
+        <span>papers</span>
+        <span>3</span>
+      </p>
+
+      <!--
+        To add a paper: copy one <article class="paper"> block, edit the text, put the PDF in
+        research/papers/ and any figure in research/figures/, and give the article and its
+        panels new ids. Update the count in the label above. See the README for details.
+      -->
+
+      <article class="paper" id="tocil">
+        <p class="paper-meta">
+          <span class="badge">ICML 2027 submission</span>
+          <span>2026</span>
+        </p>
+        <h2 class="paper-title">TOCIL: Minimax-Optimal Expert Queries for Imitation Learning, and When Uncertainty Gating Suffices</h2>
+        <p class="paper-authors"><span class="me">James Burrell</span></p>
+
+        <figure class="paper-fig paper-fig--narrow">
+          <div class="paper-fig-frame">
+            <a href="figures/tocil-concept.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/tocil-concept.png" width="1360" height="1040" loading="lazy"
+                 alt="Diagram: a push drives the learner off its demonstrations. Nominal-target methods label the demonstrated path, the DAgger family labels states the learner visits, and TOCIL synthesises a query weighted by the closed-loop target region."></a>
+          </div>
+          <figcaption>Where to spend expert labels: on the demonstrations, on the states the learner visits, or on synthesised queries aimed at the closed-loop target.</figcaption>
+        </figure>
+
+        <p class="paper-summary">
+          A robot learning by imitation can ask an expert to correct it, but every label costs the expert's time. Popular
+          methods ask about the states where the robot is least sure. This paper works out when that is the best possible
+          choice. A single number, &micro;, measures how far the pool of states you can ask about is from where the robot
+          actually ends up after a disturbance, and no query strategy, however adaptive, can beat uncertainty-based asking
+          by more than &micro;. The theory's predictions held across 29 pre-registered studies: on a quadrotor, task-optimal
+          queries beat uncertainty gating by 2&times; exactly where &micro; &gt; 1, and on an arm, Meta-World and locomotion,
+          where &micro; is close to 1, the two tie.
+        </p>
+
+        <ul class="paper-stats">
+          <li><b>29</b> pre-registered studies</li>
+          <li><b>111</b> hypotheses</li>
+          <li><b>2.0&times;</b> gain where &micro; &gt; 1</li>
+        </ul>
+
+        <div class="paper-links">
+          <span class="paper-pending">PDF after review</span>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="tocil-abstract">abstract</button>
+        </div>
+        <div class="paper-panel" id="tocil-abstract" hidden>
+          <p>
+            Uncertainty-gated variants of DAgger spend scarce expert labels on the visited states the learner is least sure
+            about; they work well, but no theory says when that choice is right. For linear-quadratic control, closed-loop
+            excess cost is exactly a quadratic form in the feedback error, weighted by the learner's closed-loop state
+            distribution G under deployment disturbances. For this loss with the weight held at the expert's, and an
+            ellipsoidal candidate pool of second moment S, the exact minimax risk over all query strategies, adaptive or
+            not, is attained without adaptivity and places plain DAgger, uncertainty gating and task-optimal design on
+            three tiers, &micro;/&rho; : &micro; : 1, where &micro; = &kappa;(S<sup>&minus;1/2</sup>GS<sup>&minus;1/2</sup>)
+            measures how far the pool is from the target and &rho; how much of the pool DAgger uses. In this model no gate
+            can beat uncertainty gating by more than &micro;, which is 1 when the pool's second moment matches the target, as
+            for idealised visited-state pools; the results extend to nonlinear control to leading order, and sequential
+            designs approach the bound at rate 1/K<sup>2</sup>. In 29 pre-registered studies (111 hypotheses), the
+            measured tiers match these predictions with linear and nonlinear MPC experts and break where the theory
+            predicts; on a quadrotor, task-optimal design beats uncertainty gating by 2.0&times; exactly where &micro; &gt; 1.
+            Where queries must be local, on an arm, Meta-World and locomotion, it ties budget-matched adaptations of four
+            published uncertainty gates, while plain DAgger, DART and extra demonstrations are reliably worse.
+          </p>
+        </div>
+      </article>
+
+      <article class="paper" id="walkback">
+        <p class="paper-meta">
+          <span class="badge">Under review</span>
+          <span>2026</span>
+        </p>
+        <h2 class="paper-title">Will It Walk Back? Walkback-Aware Mission Supervision for a Learned Humanoid Walking Policy</h2>
+        <p class="paper-authors"><span class="me">James Burrell</span>, Vinayak, Nikillan, Alistair</p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-frame">
+            <a href="figures/walkback-sweep.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/walkback-sweep.png" width="1432" height="530" loading="lazy"
+                 alt="Charts of samples returned and robots stranded against usable energy, for hidden extra loads of 0 to 60 watts. Walking at full speed and a fixed-margin walkback rule strand many robots under larger loads; the supervisor strands none."></a>
+          </div>
+          <figcaption>Samples returned (top) and robots stranded (bottom) as usable energy and the hidden extra load vary. The supervisor (blue) never strands a robot.</figcaption>
+        </figure>
+
+        <p class="paper-summary">
+          A humanoid working far from its charger, at a lunar outpost or a disaster site, has to finish its task and still
+          make it home, the way Apollo crews planned every moonwalk around how far they could walk back. A learned walking
+          policy only follows velocity commands, so we wrap an unmodified Unitree G1 policy in a supervisor that predicts
+          the rest of an out-and-back sample-return trip from the policy's measured speed and power, corrects that
+          prediction from what it sees on the way out, and turns back while the return still fits. Walking flat out
+          stranded 426 of 1,200 robots and an Apollo-style rule stranded 73. The supervisor stranded none and brought home
+          28% more samples than a fixed safety margin tuned in hindsight. On the Moon, where walking costs half the
+          energy, a 20 W surprise stranded 39 of 120 robots without correction and none with it.
+        </p>
+
+        <ul class="paper-stats">
+          <li><b>1,200</b> paired traverses</li>
+          <li><b>0</b> robots stranded</li>
+          <li><b>+28%</b> samples vs. a tuned margin</li>
+        </ul>
+
+        <div class="paper-links">
+          <span class="paper-pending">PDF after review</span>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="walkback-abstract">abstract</button>
+        </div>
+        <div class="paper-panel" id="walkback-abstract" hidden>
+          <p>
+            A humanoid working far from its charger, at a lunar outpost or a disaster site, must finish its task and still
+            walk back, as Apollo crews planned around their walkback constraint. A learned walking policy, however, only
+            tracks velocity commands. We wrap an unmodified learned Unitree G1 policy in a supervisor that predicts the rest
+            of an out-and-back sample-return traverse from the policy's measured envelope, corrects the prediction online,
+            and turns back while the return still fits. In 1,200 paired MuJoCo traverses with hidden extra loads,
+            maximum-speed walking returned 750 samples and stranded 426 robots. An Apollo-style walkback rule with its
+            calibrated 6% margin returned 669 and stranded 73, and a 19% margin tuned in hindsight stranded none but
+            returned only 391. Online correction alone returned 669 with 2 strandings. With calibrated margins the
+            supervisor stranded none and returned 499, 28% more than the tuned rule. At lunar gravity walking costs half
+            the energy, so a 20 W surprise stranded 39 of 120 robots without correction and none with it. Results are
+            simulated, with a physics-based battery proxy.
+          </p>
+        </div>
+      </article>
+
+      <article class="paper" id="ask-for-help">
+        <p class="paper-meta">
+          <span class="badge badge--public">Preprint</span>
+          <span>2026</span>
+        </p>
+        <h2 class="paper-title">When Should a Humanoid Ask for Help? Warning Time versus Operator Workload</h2>
+        <p class="paper-authors"><span class="me">James Burrell</span>, Gurnoor Natt</p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-frame">
+            <a href="figures/ask-for-help-teaser.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/ask-for-help-teaser.png" width="1035" height="414" loading="lazy"
+                 alt="Three simulated Unitree G1 robots: after a push the monitor asks 0.3 seconds before the fall; on ice it asks 1.4 seconds ahead and an operator stop prevents the fall; after a sudden turn it asks 2.3 seconds before the robot is stuck."></a>
+          </div>
+          <figcaption>A push gives 0.3 s of warning, too little for an operator. Ice gives 1.4 s, enough for a stop to prevent the fall. Getting stuck after a sudden turn gives 2.3 s.</figcaption>
+        </figure>
+
+        <p class="paper-summary">
+          A humanoid supervised by a remote operator has to decide when to ask for help: ask too late and the operator
+          can't prevent a fall, ask too often and supervision becomes a full-time job. We ran a G1 with a learned walking
+          policy through task courses with five hazard types, and scored small monitors that read half a second of the
+          robot's own sensing by how many failures they flag early enough to act on, against how many unnecessary
+          requests per hour they make, on hazard types they never saw in training. The answer is that proprioception buys
+          reflex-scale warning, not operator-scale warning. The first request usually comes about 0.3 s before a failure,
+          so a walking humanoid should handle the first second of a disturbance itself and save its requests for slow
+          failures like getting stuck.
+        </p>
+
+        <ul class="paper-stats">
+          <li><b>2,200</b> simulated courses</li>
+          <li><b>~0.3 s</b> typical warning</li>
+          <li><b>16%</b> of failures flagged &ge;1 s ahead</li>
+        </ul>
+
+        <div class="paper-links">
+          <a href="papers/burrell-natt-2026-humanoid-ask-for-help.pdf" target="_blank" rel="noopener">PDF</a>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="ask-for-help-abstract">abstract</button>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="ask-for-help-cite">cite</button>
+        </div>
+        <div class="paper-panel" id="ask-for-help-abstract" hidden>
+          <p>
+            A humanoid supervised by a remote operator must decide when to cross the human–robot boundary: ask too late
+            and the operator cannot prevent a fall; ask too often and supervision becomes a full-time job. We study this
+            in simulation: a Unitree G1 with a learned walking policy runs courses of tasks in the MuJoCo (Multi-Joint
+            dynamics with Contact) simulator while five hazard types make it fall or get stuck. Small monitors read 0.5 s
+            of proprioception and request help; we score the failures they warn about early enough for an operator to act
+            against their unnecessary requests per hour, on hazard types unseen in training. The first request typically
+            comes only 0.3 s before a failure: at about 11 unnecessary requests per hour, a gated recurrent unit (GRU)
+            network warns 16% of failures at least 1 s ahead (a tilt alarm 10% at 12 per hour). Once a hazard has begun,
+            even an operator stop at a random moment before the fall prevents only 15% of falls (10% after pushes; curbs
+            excluded), and stops triggered by the monitors prevent at most 2%. Proprioception buys reflex-scale, not
+            operator-scale, warning: a walking humanoid should handle the first second of a disturbance itself and ask
+            for help with slow failures.
+          </p>
+        </div>
+        <div class="paper-panel" id="ask-for-help-cite" hidden>
+          <pre class="bibtex" id="ask-for-help-bib">@misc{burrell2026askforhelp,
+  title  = {When Should a Humanoid Ask for Help? Warning Time versus Operator Workload},
+  author = {Burrell, James and Natt, Gurnoor},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://jburrell999.github.io/research/papers/burrell-natt-2026-humanoid-ask-for-help.pdf}
+}</pre>
+          <button type="button" class="copy" data-copy="ask-for-help-bib">copy</button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>&copy; 2026 James Burrell</span>
+      <span class="hint">skylines drawn live in ASCII · <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to travel</span>
+    </footer>
+  </div>
+
+  <script src="../assets/skylines.js"></script>
+  <script src="../assets/main.js"></script>
+</body>
+</html>
