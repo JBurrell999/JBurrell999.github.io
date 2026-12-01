@@ -8,6 +8,7 @@ Personal site for James Burrell. It's plain HTML, CSS and JavaScript with no bui
 | --- | --- |
 | `index.html` | The about page: bio, social links, contributions, projects |
 | `research/index.html` | The research page: one `<article class="paper">` per paper |
+| `projects/index.html` | Selected engineering projects |
 | `research/papers/` | Paper PDFs |
 | `research/figures/` | One figure per paper |
 | `assets/style.css` | All styles (Quicksand, dark, single accent per city) |
@@ -41,7 +42,7 @@ python3 -m http.server 8000
 
 ## Edit content
 
-- **Bio, links, projects:** edit `index.html` directly. Each project is one `<li>` in `.project-list`.
+- **Bio, links, project list:** edit `index.html` directly. Each project is one `<li>` in `.project-list`. For a project with its own page, edit `projects/index.html`.
 - **Contributions:** `python3 scripts/fetch_contributions.py` (no token needed)
 
 ## Add a paper
