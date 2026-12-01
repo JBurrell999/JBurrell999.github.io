@@ -142,6 +142,74 @@
         </div>
       </article>
 
+      <article class="paper" id="ask-for-help">
+        <p class="paper-meta">
+          <span class="badge badge--public">Humanoids 2026 workshop</span>
+          <span>2026</span>
+        </p>
+        <h2 class="paper-title">When Should a Humanoid Ask for Help? Warning Time versus Operator Workload</h2>
+        <p class="paper-authors"><span class="me">James Burrell</span>, Gurnoor Natt</p>
+        <p class="paper-venue">Designing the Human-Robot Boundary Workshop, IEEE-RAS Humanoids 2026, Santa Clara</p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-frame">
+            <a href="figures/ask-for-help-teaser.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/ask-for-help-teaser.png" width="1035" height="414" loading="lazy"
+                 alt="Three simulated Unitree G1 robots: after a push the monitor asks 0.3 seconds before the fall; on ice it asks 1.4 seconds ahead and an operator stop prevents the fall; after a sudden turn it asks 2.3 seconds before the robot is stuck."></a>
+          </div>
+          <figcaption>A push gives 0.3 s of warning, too little for an operator. Ice gives 1.4 s, enough for a stop to prevent the fall. Getting stuck after a sudden turn gives 2.3 s.</figcaption>
+        </figure>
+
+        <p class="paper-summary">
+          A humanoid supervised by a remote operator has to decide when to ask for help: ask too late and the operator
+          can't prevent a fall, ask too often and supervision becomes a full-time job. We ran a G1 with a learned walking
+          policy through task courses with five hazard types, and scored small monitors that read half a second of the
+          robot's own sensing by how many failures they flag early enough to act on, against how many unnecessary
+          requests per hour they make, on hazard types they never saw in training. The answer is that proprioception buys
+          reflex-scale warning, not operator-scale warning. The first request usually comes about 0.3 s before a failure,
+          so a walking humanoid should handle the first second of a disturbance itself and save its requests for slow
+          failures like getting stuck.
+        </p>
+
+        <ul class="paper-stats">
+          <li><b>2,200</b> simulated courses</li>
+          <li><b>~0.3 s</b> typical warning</li>
+          <li><b>16%</b> of failures flagged &ge;1 s ahead</li>
+        </ul>
+
+        <div class="paper-links">
+          <a href="papers/burrell-natt-2026-humanoid-ask-for-help.pdf" target="_blank" rel="noopener">PDF</a>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="ask-for-help-abstract">abstract</button>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="ask-for-help-cite">cite</button>
+        </div>
+        <div class="paper-panel" id="ask-for-help-abstract" hidden>
+          <p>
+            A humanoid supervised by a remote operator must decide when to cross the human–robot boundary: ask too late
+            and the operator cannot prevent a fall; ask too often and supervision becomes a full-time job. We study this
+            in simulation: a Unitree G1 with a learned walking policy runs courses of tasks in the MuJoCo (Multi-Joint
+            dynamics with Contact) simulator while five hazard types make it fall or get stuck. Small monitors read 0.5 s
+            of proprioception and request help; we score the failures they warn about early enough for an operator to act
+            against their unnecessary requests per hour, on hazard types unseen in training. The first request typically
+            comes only 0.3 s before a failure: at about 11 unnecessary requests per hour, a gated recurrent unit (GRU)
+            network warns 16% of failures at least 1 s ahead (a tilt alarm 10% at 12 per hour). Once a hazard has begun,
+            even an operator stop at a random moment before the fall prevents only 15% of falls (10% after pushes; curbs
+            excluded), and stops triggered by the monitors prevent at most 2%. Proprioception buys reflex-scale, not
+            operator-scale, warning: a walking humanoid should handle the first second of a disturbance itself and ask
+            for help with slow failures.
+          </p>
+        </div>
+        <div class="paper-panel" id="ask-for-help-cite" hidden>
+          <pre class="bibtex" id="ask-for-help-bib">@inproceedings{burrell2026askforhelp,
+  title     = {When Should a Humanoid Ask for Help? Warning Time versus Operator Workload},
+  author    = {Burrell, James and Natt, Gurnoor},
+  booktitle = {Designing the Human-Robot Boundary Workshop, IEEE-RAS International Conference on Humanoid Robots (Humanoids)},
+  address   = {Santa Clara},
+  year      = {2026},
+  url       = {https://jburrell999.github.io/research/papers/burrell-natt-2026-humanoid-ask-for-help.pdf}
+}</pre>
+          <button type="button" class="copy" data-copy="ask-for-help-bib">copy</button>
+        </div>
+      </article>
+
       <article class="paper" id="labxfer">
         <p class="paper-meta">
           <span class="badge">AAAI 2027 workshop submission</span>
@@ -258,71 +326,6 @@
         </div>
       </article>
 
-      <article class="paper" id="ask-for-help">
-        <p class="paper-meta">
-          <span class="badge badge--public">Preprint</span>
-          <span>2026</span>
-        </p>
-        <h2 class="paper-title">When Should a Humanoid Ask for Help? Warning Time versus Operator Workload</h2>
-        <p class="paper-authors"><span class="me">James Burrell</span>, Gurnoor Natt</p>
-
-        <figure class="paper-fig">
-          <div class="paper-fig-frame">
-            <a href="figures/ask-for-help-teaser.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/ask-for-help-teaser.png" width="1035" height="414" loading="lazy"
-                 alt="Three simulated Unitree G1 robots: after a push the monitor asks 0.3 seconds before the fall; on ice it asks 1.4 seconds ahead and an operator stop prevents the fall; after a sudden turn it asks 2.3 seconds before the robot is stuck."></a>
-          </div>
-          <figcaption>A push gives 0.3 s of warning, too little for an operator. Ice gives 1.4 s, enough for a stop to prevent the fall. Getting stuck after a sudden turn gives 2.3 s.</figcaption>
-        </figure>
-
-        <p class="paper-summary">
-          A humanoid supervised by a remote operator has to decide when to ask for help: ask too late and the operator
-          can't prevent a fall, ask too often and supervision becomes a full-time job. We ran a G1 with a learned walking
-          policy through task courses with five hazard types, and scored small monitors that read half a second of the
-          robot's own sensing by how many failures they flag early enough to act on, against how many unnecessary
-          requests per hour they make, on hazard types they never saw in training. The answer is that proprioception buys
-          reflex-scale warning, not operator-scale warning. The first request usually comes about 0.3 s before a failure,
-          so a walking humanoid should handle the first second of a disturbance itself and save its requests for slow
-          failures like getting stuck.
-        </p>
-
-        <ul class="paper-stats">
-          <li><b>2,200</b> simulated courses</li>
-          <li><b>~0.3 s</b> typical warning</li>
-          <li><b>16%</b> of failures flagged &ge;1 s ahead</li>
-        </ul>
-
-        <div class="paper-links">
-          <a href="papers/burrell-natt-2026-humanoid-ask-for-help.pdf" target="_blank" rel="noopener">PDF</a>
-          <button type="button" class="toggle" aria-expanded="false" aria-controls="ask-for-help-abstract">abstract</button>
-          <button type="button" class="toggle" aria-expanded="false" aria-controls="ask-for-help-cite">cite</button>
-        </div>
-        <div class="paper-panel" id="ask-for-help-abstract" hidden>
-          <p>
-            A humanoid supervised by a remote operator must decide when to cross the human–robot boundary: ask too late
-            and the operator cannot prevent a fall; ask too often and supervision becomes a full-time job. We study this
-            in simulation: a Unitree G1 with a learned walking policy runs courses of tasks in the MuJoCo (Multi-Joint
-            dynamics with Contact) simulator while five hazard types make it fall or get stuck. Small monitors read 0.5 s
-            of proprioception and request help; we score the failures they warn about early enough for an operator to act
-            against their unnecessary requests per hour, on hazard types unseen in training. The first request typically
-            comes only 0.3 s before a failure: at about 11 unnecessary requests per hour, a gated recurrent unit (GRU)
-            network warns 16% of failures at least 1 s ahead (a tilt alarm 10% at 12 per hour). Once a hazard has begun,
-            even an operator stop at a random moment before the fall prevents only 15% of falls (10% after pushes; curbs
-            excluded), and stops triggered by the monitors prevent at most 2%. Proprioception buys reflex-scale, not
-            operator-scale, warning: a walking humanoid should handle the first second of a disturbance itself and ask
-            for help with slow failures.
-          </p>
-        </div>
-        <div class="paper-panel" id="ask-for-help-cite" hidden>
-          <pre class="bibtex" id="ask-for-help-bib">@misc{burrell2026askforhelp,
-  title  = {When Should a Humanoid Ask for Help? Warning Time versus Operator Workload},
-  author = {Burrell, James and Natt, Gurnoor},
-  year   = {2026},
-  note   = {Preprint},
-  url    = {https://jburrell999.github.io/research/papers/burrell-natt-2026-humanoid-ask-for-help.pdf}
-}</pre>
-          <button type="button" class="copy" data-copy="ask-for-help-bib">copy</button>
-        </div>
-      </article>
     </section>
 
     <footer class="foot">
