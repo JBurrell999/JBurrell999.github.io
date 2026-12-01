@@ -67,7 +67,7 @@
     <section class="papers" aria-labelledby="papers-label">
       <p class="label" id="papers-label">
         <span>papers</span>
-        <span>3</span>
+        <span>4</span>
       </p>
 
       <!--
@@ -139,6 +139,65 @@
   year      = {2026}
 }</pre>
           <button type="button" class="copy" data-copy="walkback-bib">copy</button>
+        </div>
+      </article>
+
+      <article class="paper" id="labxfer">
+        <p class="paper-meta">
+          <span class="badge">AAAI 2027 workshop submission</span>
+          <span>2026</span>
+        </p>
+        <h2 class="paper-title">LabXfer: A Controlled Benchmark for Cross-Laboratory Transfer of Robot Skills</h2>
+        <p class="paper-authors"><span class="me">James Burrell</span></p>
+        <p class="paper-venue">Submitted to the Agentic Laboratories Workshop, AAAI-27, Montr&eacute;al</p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-frame">
+            <a href="figures/labxfer-labs.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/labxfer-labs.png" width="1554" height="384" loading="lazy"
+                 alt="Four simulated lab benches side by side, each with a robot arm, a hot plate, a beaker, a door and a button. The second bench swaps the Franka Panda arm for a UR5e, the third has a wider beaker and a door hinged on the other side, and the fourth mirrors the bench and adds three distractor objects."></a>
+          </div>
+          <figcaption>The four labs: the source lab, then a new robot, new instruments (a push-to-open door, a deeper button and a wider beaker), and a mirrored bench with distractors. Everything else matches the source lab.</figcaption>
+        </figure>
+
+        <p class="paper-summary">
+          A lab protocol that works on one bench rarely runs unchanged on another, where the robot is different, the
+          instruments work differently, or the bench is laid out differently. LabXfer is a simulated benchmark that
+          measures this. A source lab is paired with three target labs that each change one of those things, and all
+          four share five lab tasks, from putting a beaker on a hot plate to a three-step protocol. Scripted experts solve
+          every evaluation episode, so a failure means the skill didn't transfer, not that the task was impossible. Learned
+          policies and code-writing agents get the same tasks, and the results record what adapting cost each one, in
+          demonstrations, tokens or iterations. As a first baseline, a SmolVLA policy succeeds 85% of the time in the lab
+          it was trained in and at most 2% on any task after moving. Ten demonstrations per task in the new lab bring it
+          back to 57&ndash;78%, and the new robot is the easiest of the three changes to recover from.
+        </p>
+
+        <ul class="paper-stats">
+          <li><b>85%</b> success in the source lab</li>
+          <li><b>&le;2%</b> on any task after moving</li>
+          <li><b>57&ndash;78%</b> with 10 demos per task</li>
+        </ul>
+
+        <div class="paper-links">
+          <span class="paper-pending">PDF after review</span>
+          <button type="button" class="toggle" aria-expanded="false" aria-controls="labxfer-abstract">abstract</button>
+        </div>
+        <div class="paper-panel" id="labxfer-abstract" hidden>
+          <p>
+            Autonomous experimentation will only scale across institutions if a protocol developed in one laboratory can
+            run in another, where the robot, the instruments, or the bench layout differ. We introduce LabXfer, a
+            simulated benchmark for measuring and comparing this cross-laboratory transfer. LabXfer pairs a source lab
+            with three target labs, each instantiating one category of real cross-laboratory shift (a different robot,
+            different instruments, or a rearranged bench), and shares five laboratory tasks across all four, from heating
+            a sample on a hot plate to a three-step protocol. Every lab provides programmatic success checkers, scripted
+            experts that solve all evaluation episodes, disjoint seed splits, and a validated results format. The same
+            tasks are exposed both to visuomotor policies and to code-writing agents, so that different agent
+            architectures can be compared by success and by adaptation cost, whether that cost is paid in demonstrations,
+            tokens, or iterations. As an initial baseline, a SmolVLA policy fine-tuned in the source lab reaches 85%
+            [80, 89] mean success there and at most 2% on any task in any target lab; ten target-lab demonstrations per
+            task recover 57&ndash;78%, with a clearly smaller gap for the embodiment change than for the instrument and
+            layout changes. These single-seed results characterize one policy class and serve as a reference point, not
+            as general conclusions about transfer. The full baseline runs in about seven A100-hours.
+          </p>
         </div>
       </article>
 
