@@ -68,7 +68,7 @@
     <section class="papers" aria-labelledby="papers-label">
       <p class="label" id="papers-label">
         <span>papers</span>
-        <span>5</span>
+        <span>4</span>
       </p>
 
       <!--
@@ -327,57 +327,6 @@
         </div>
       </article>
 
-      <article class="paper" id="simbridge">
-        <p class="paper-meta">
-          <span class="badge">Working draft</span>
-          <span>2026</span>
-        </p>
-        <h2 class="paper-title">SimBridge: A Local STEP-to-MuJoCo Workflow and Exploratory Study of CAD-Checked Clearances</h2>
-        <p class="paper-venue">Unsubmitted working draft · authorship and affiliations to be confirmed</p>
-
-        <figure class="paper-fig">
-          <div class="paper-fig-frame">
-            <a href="figures/simbridge-collision-tradeoff.png" target="_blank" rel="noopener" title="Open full size"><img src="figures/simbridge-collision-tradeoff.png" width="1364" height="880" loading="lazy"
-                 alt="Scatter plot comparing retained CAD-free paths and falsely occupied free space for a CAD corridor, bounding box and two CoACD settings across twelve generated STEP cases."></a>
-          </div>
-          <figcaption>Across twelve generated STEP cases, the corridor kept 66.7% of held-out free paths; CoACD at 0.03 kept 90.3% but used a median 20.5 pieces. The corridor falsely covered more sampled free space.</figcaption>
-        </figure>
-
-        <p class="paper-summary">
-          SimBridge is a local workflow for converting STEP assemblies into explicitly configured MuJoCo models,
-          with a CAD-checked corridor repair for collision proxies. In twelve developer-authored bore and slot cases,
-          it preserved every training path in dynamic insertion and falsely admitted none of 192 colliding paths.
-          It retained 66.7% of held-out free paths, compared with 90.3% for CoACD at threshold 0.03, which used a
-          median 20.5 pieces. These exploratory results show a speed and geometry-cost tradeoff; they do not establish
-          superiority, general performance, or a research contribution.
-        </p>
-
-        <ul class="paper-stats">
-          <li><b>12</b> generated STEP cases</li>
-          <li><b>0/192</b> colliding paths admitted</li>
-          <li><b>66.7%</b> held-out free paths retained</li>
-        </ul>
-
-        <div class="paper-links">
-          <a href="papers/burrell-2026-simbridge.pdf" target="_blank" rel="noopener">PDF</a>
-          <a href="../projects/">project</a>
-          <button type="button" class="toggle" aria-expanded="false" aria-controls="simbridge-abstract">abstract</button>
-        </div>
-        <div class="paper-panel" id="simbridge-abstract" hidden>
-          <p>
-            Mechanical CAD does not specify articulation, materials, actuation or a task-appropriate collision model.
-            SimBridge is an explicitly configured STEP-to-MuJoCo workflow that also offers a CAD-checked corridor
-            repair: a user declares a swept-sphere path, OpenCASCADE checks a surrounding corridor against the source
-            solid, and the corridor is subtracted from a conservative bounding-box proxy before MuJoCo export. In twelve
-            developer-authored bore and slot cases, the repair used twelve convex pieces and preserved all twelve training
-            paths in dynamic MuJoCo insertion. It retained 66.7% of held-out CAD-free paths and falsely admitted none of
-            192 colliding paths. CoACD at thresholds 0.08 and 0.03 retained 70.5% and 90.3% of free paths, respectively;
-            the latter used a median 20.5 pieces. The bounding-box repair falsely occupied 85.0% of sampled CAD-free
-            points, compared with 2.5% for CoACD 0.03. These exploratory results show a speed and geometry-cost tradeoff,
-            not a superiority claim. The method's novelty and user benefit remain unproven.
-          </p>
-        </div>
-      </article>
     </section>
 
     <footer class="foot">

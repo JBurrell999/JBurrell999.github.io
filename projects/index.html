@@ -28,11 +28,20 @@
     <section class="papers" aria-label="Selected projects">
       <article class="paper" id="simbridge">
         <p class="paper-meta">
-          <span class="badge">Exploratory</span>
+          <span class="badge badge--public">On PyPI</span>
           <span>2026</span>
         </p>
         <h2 class="paper-title">SimBridge</h2>
-        <p class="paper-venue">Local STEP-to-MuJoCo workflow · Python · OpenCASCADE</p>
+        <p class="paper-venue">Local STEP-to-MuJoCo workflow · Python · OpenCASCADE · <code>pip install simbridge-cad-mujoco</code></p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-frame">
+            <a href="../research/figures/simbridge-collision-tradeoff.png" target="_blank" rel="noopener" title="Open full size"><img src="../research/figures/simbridge-collision-tradeoff.png" width="1364" height="880" loading="lazy"
+                 alt="Scatter plot comparing retained CAD-free paths and falsely occupied free space for a CAD corridor, bounding box and two CoACD settings across twelve generated STEP cases."></a>
+          </div>
+          <figcaption>Across twelve generated STEP cases, the corridor kept 66.7% of held-out free paths; CoACD at 0.03 kept 90.3% but used a median 20.5 pieces. The corridor falsely covered more sampled free space.</figcaption>
+        </figure>
+
         <p class="paper-summary">
           SimBridge converts STEP assemblies into MuJoCo models through an explicit configuration of links, joints,
           materials, inertias and actuation. Its browser workflow helps configure an assembly, inspect generated
@@ -51,8 +60,9 @@
           <li><b>66.7%</b> held-out free paths retained</li>
         </ul>
         <div class="paper-links">
+          <a href="https://pypi.org/project/simbridge-cad-mujoco/" target="_blank" rel="noopener noreferrer">PyPI</a>
+          <a href="https://github.com/JBurrell999/SimBridge" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="../research/papers/burrell-2026-simbridge.pdf" target="_blank" rel="noopener">working paper</a>
-          <a href="../research/#simbridge">research entry</a>
         </div>
       </article>
     </section>
