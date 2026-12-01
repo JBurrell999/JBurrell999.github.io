@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projects · James Burrell</title>
-  <meta name="description" content="Selected engineering projects by James Burrell, including SimBridge, a local STEP-to-MuJoCo workflow.">
+  <meta name="description" content="Selected engineering projects by James Burrell, including GetUp, which turns a phone video into humanoid robot motion, and SimBridge, a local STEP-to-MuJoCo workflow.">
   <meta name="author" content="James Burrell">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="color-scheme" content="dark">
@@ -27,6 +27,42 @@
     </header>
 
     <section class="papers" aria-label="Selected projects">
+      <article class="paper" id="getup">
+        <p class="paper-meta">
+          <span class="badge badge--public">Gemini 4 NYC hackathon</span>
+          <span>2026</span>
+        </p>
+        <h2 class="paper-title">GetUp</h2>
+        <p class="paper-venue">Phone video to humanoid robot · Gemini 4 · MuJoCo · MediaPipe · Built in one day</p>
+
+        <figure class="paper-fig">
+          <div class="paper-fig-frame">
+            <a href="figures/getup-chair.jpg" target="_blank" rel="noopener" title="Open full size"><img src="figures/getup-chair.jpg" width="1600" height="285" loading="lazy"
+                 alt="Five moments from a phone video of a person lifting and carrying a chair, each next to a simulated Unitree humanoid doing the same motion from the same camera angle."></a>
+          </div>
+          <figcaption>Moving a chair: walk over, bend, lift it by the backrest, carry it and set it down. Each frame of the phone video sits next to the robot replaying it.</figcaption>
+        </figure>
+
+        <p class="paper-summary">
+          Film someone doing an everyday task on a phone, and a Unitree humanoid in MuJoCo does the same thing, seen from
+          the same camera, with no motion-capture suit, markers or calibration. Gemini first rebuilds the scene (tables,
+          the object, the camera and the starting pose) and checks a render against the video's first frame. It then plans
+          what happens, such as which hand grabs the object and where it ends up, while the body pose is tracked from the
+          video with MediaPipe. Each round, Gemini watches the person and the robot side by side and sends back a patch,
+          until the two match.
+        </p>
+
+        <ul class="paper-stats">
+          <li><b>~2 min</b> per video</li>
+          <li><b>1</b> day to build</li>
+          <li><b>0</b> mocap or markers</li>
+        </ul>
+
+        <div class="paper-links">
+          <a href="https://github.com/JBurrell999/GetUp" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </article>
+
       <article class="paper" id="simbridge">
         <p class="paper-meta">
           <span class="badge badge--public">On PyPI</span>
