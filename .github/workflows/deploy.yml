@@ -30,7 +30,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -R index.html 404.html favicon.svg assets research _site/
+          cp -R index.html 404.html favicon.svg assets research projects _site/
           touch _site/.nojekyll
           python3 scripts/stamp_assets.py _site
 
